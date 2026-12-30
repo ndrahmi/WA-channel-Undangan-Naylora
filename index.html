@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Generator Link & Pesan WA - Aqiqah Naylora</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #fff6f7;
+            color: #3d242c;
+            padding: 20px;
+            line-height: 1.5;
+        }
+
+        .container {
+            max-width: 720px;
+            margin: 0 auto;
+            background: #ffffff;
+            padding: 24px;
+            border-radius: 16px;
+            box-shadow: 0 6px 20px rgba(165, 31, 69, 0.08);
+            border: 1px solid rgba(165, 31, 69, 0.12);
+        }
+
+        h1 {
+            font-size: 20px;
+            color: #a51f45;
+            margin-bottom: 4px;
+        }
+
+        .subtitle {
+            font-size: 13px;
+            color: #7a4b58;
+            margin-bottom: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        label {
+            display: block;
+            font-size: 13px;
+            font-weight: 500;
+            margin-bottom: 6px;
+            color: #5c3340;
+        }
+
+        .hint {
+            font-size: 11px;
+            color: #8c6671;
+            font-weight: 400;
+        }
+
+        input[type="text"],
+        textarea {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid #e2c6cf;
+            border-radius: 10px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 13px;
+            color: #3d242c;
+            background: #fffcfd;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        input[type="text"]:focus,
+        textarea:focus {
+            border-color: #a51f45;
+        }
+
+        textarea {
+            resize: vertical;
+        }
+
+        .btn-generate {
+            width: 100%;
+            padding: 11px 18px;
+            background: #a51f45;
+            color: #ffffff;
+            border: none;
+            border-radius: 10px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .btn-generate:hover {
+            background: #8a1939;
+        }
+
+        .result-section {
+            margin-top: 24px;
+            border-top: 1px dashed #e2c6cf;
+            padding-top: 18px;
+        }
+
+        .result-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .result-header h2 {
+            font-size: 15px;
+            color: #a51f45;
+        }
+
+        .guest-card {
+            background: #fff6f7;
+            border: 1px solid rgba(165, 31, 69, 0.14);
+            border-radius: 12px;
+            padding: 14px;
+            margin-bottom: 12px;
+        }
+
+        .guest-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: #a51f45;
+            margin-bottom: 4px;
+        }
+
+        .guest-link {
+            font-size: 12px;
+            color: #6b4350;
+            word-break: break-all;
+            margin-bottom: 10px;
+        }
+
+        .actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .btn-small {
+            padding: 6px 12px;
+            border-radius: 8px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 12px;
+            font-weight: 500;
+            border: none;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .btn-copy-msg {
+            background: #ffffff;
+            color: #a51f45;
+            border: 1px solid #a51f45;
+        }
+
+        .btn-copy-link {
+            background: #f3dfe5;
+            color: #5c3340;
+        }
+
+        .btn-wa {
+            background: #25D366;
+            color: #ffffff;
+        }
+
+        .empty-state {
+            font-size: 13px;
+            color: #8c6671;
+            text-align: center;
+            padding: 12px 0;
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #3d242c;
+            color: #ffffff;
+            padding: 8px 18px;
+            border-radius: 20px;
+            font-size: 12px;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.25s;
+        }
+
+        .toast.show {
+            opacity: 1;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Generator Link Undangan & Pesan WA</h1>
+        <p class="subtitle">Tasyakuran Aqiqah Naylora</p>
+
+        <div class="form-group">
+            <label for="baseUrl">Link Dasar Undangan</label>
+            <input type="text" id="baseUrl" value="https://ndrahmi.github.io/Undangan-aqiqah-Naylora/">
+        </div>
+
+        <div class="form-group">
+            <label for="guestList">
+                Daftar Nama Tamu
+                <span class="hint">(1 nama per baris)</span>
+            </label>
+            <textarea id="guestList" rows="5" placeholder="Contoh:
+Keluarga Bapak Budi
+Rina & Suami
+Kak Andi"></textarea>
+        </div>
+
+        <div class="form-group">
+            <label for="messageTemplate">
+                Template Pesan WhatsApp
+                <span class="hint">(gunakan [NAMA] dan [LINK])</span>
+            </label>
+            <textarea id="messageTemplate" rows="9">Assalamu'alaikum Warahmatullahi Wabarakatuh.
+
+Kepada Yth.
+*[NAMA]*
+
+Dengan memohon rahmat dan ridho Allah SWT, kami bermaksud mengundang Bapak/Ibu/Saudara/i untuk menghadiri acara Tasyakuran Aqiqah putri kami, *Naylora*.
+
+Untuk informasi lengkap mengenai acara dan lokasi, silakan kunjungi link undangan berikut:
+[LINK]
+
+Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu.
+
+Wassalamu'alaikum Warahmatullahi Wabarakatuh.</textarea>
+        </div>
+
+        <button class="btn-generate" type="button" onclick="generateLinks()">
+            Buat Link & Pesan
+        </button>
+
+        <div class="result-section" id="resultSection" style="display: none;">
+            <div class="result-header">
+                <h2>Daftar Link Siap Kirim (<span id="totalCount">0</span>)</h2>
+            </div>
+            <div id="resultContainer"></div>
+        </div>
+    </div>
+
+    <div class="toast" id="toast">Berhasil disalin!</div>
+
+    <script>
+        function showToast(text) {
+            const toast = document.getElementById("toast");
+            toast.textContent = text;
+            toast.classList.add("show");
+            setTimeout(() => {
+                toast.classList.remove("show");
+            }, 2000);
+        }
+
+        function copyText(text, label) {
+            navigator.clipboard.writeText(text).then(() => {
+                showToast(label + " berhasil disalin!");
+            }).catch(() => {
+                const temp = document.createElement("textarea");
+                temp.value = text;
+                document.body.appendChild(temp);
+                temp.select();
+                document.execCommand("copy");
+                document.body.removeChild(temp);
+                showToast(label + " berhasil disalin!");
+            });
+        }
+
+        function generateLinks() {
+            const baseUrlRaw = document.getElementById("baseUrl").value.trim();
+            const guestRaw = document.getElementById("guestList").value;
+            const template = document.getElementById("messageTemplate").value;
+            const resultSection = document.getElementById("resultSection");
+            const resultContainer = document.getElementById("resultContainer");
+            const totalCount = document.getElementById("totalCount");
+
+            if (!baseUrlRaw) {
+                alert("Silakan isi link dasar undangan terlebih dahulu.");
+                return;
+            }
+
+            const names = guestRaw
+                .split("\n")
+                .map(n => n.trim())
+                .filter(n => n !== "");
+
+            resultContainer.innerHTML = "";
+            resultSection.style.display = "block";
+            totalCount.textContent = names.length;
+
+            if (names.length === 0) {
+                resultContainer.innerHTML = '<p class="empty-state">Belum ada nama tamu yang dimasukkan.</p>';
+                return;
+            }
+
+            // Pastikan tidak ada duplikat ?to= jika user menyalin link yang sudah ada parameter
+            const cleanBaseUrl = baseUrlRaw.split("?")[0];
+
+            names.forEach((name) => {
+                const encodedName = encodeURIComponent(name);
+                const finalLink = `${cleanBaseUrl}?to=${encodedName}`;
+                const finalMessage = template
+                    .replaceAll("[NAMA]", name)
+                    .replaceAll("[LINK]", finalLink);
+                const waUrl = `https://wa.me/?text=${encodeURIComponent(finalMessage)}`;
+
+                const card = document.createElement("div");
+                card.className = "guest-card";
+
+                const title = document.createElement("div");
+                title.className = "guest-title";
+                title.textContent = name;
+
+                const linkDiv = document.createElement("div");
+                linkDiv.className = "guest-link";
+                linkDiv.textContent = finalLink;
+
+                const actions = document.createElement("div");
+                actions.className = "actions";
+
+                const btnCopyMsg = document.createElement("button");
+                btnCopyMsg.type = "button";
+                btnCopyMsg.className = "btn-small btn-copy-msg";
+                btnCopyMsg.textContent = "Salin Pesan WA";
+                btnCopyMsg.onclick = () => copyText(finalMessage, "Pesan");
+
+                const btnCopyLink = document.createElement("button");
+                btnCopyLink.type = "button";
+                btnCopyLink.className = "btn-small btn-copy-link";
+                btnCopyLink.textContent = "Salin Link";
+                btnCopyLink.onclick = () => copyText(finalLink, "Link");
+
+                const btnWa = document.createElement("a");
+                btnWa.className = "btn-small btn-wa";
+                btnWa.href = waUrl;
+                btnWa.target = "_blank";
+                btnWa.rel = "noopener noreferrer";
+                btnWa.textContent = "Kirim via WA";
+
+                actions.appendChild(btnCopyMsg);
+                actions.appendChild(btnCopyLink);
+                actions.appendChild(btnWa);
+
+                card.appendChild(title);
+                card.appendChild(linkDiv);
+                card.appendChild(actions);
+
+                resultContainer.appendChild(card);
+            });
+        }
+    </script>
+
+</body>
+</html>
